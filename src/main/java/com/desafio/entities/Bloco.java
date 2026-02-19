@@ -1,5 +1,7 @@
 package com.desafio.entities;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Objects;
 import jakarta.persistence.*;
@@ -11,7 +13,8 @@ public class Bloco
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
-	private Date inicio;
+	@Column(columnDefinition = "timestamp without time zone")
+	private Instant inicio;
 	private Date fim;
 	
 	@ManyToOne
@@ -19,13 +22,13 @@ public class Bloco
 	private Atividade atividade;
 	
 	public Bloco(){}
-	public Bloco(Integer id, Date inicio, Date fim)
+	public Bloco(Integer id, Instant inicio, Date fim)
 	{this.id = id; this.inicio = inicio; this.fim = fim;}
 	
 	public Integer getId(){return id;}
 	public void setId(Integer id){this.id = id;}
-	public Date getInicio(){return inicio;}
-	public void setInicio(Date inicio){this.inicio = inicio;}
+	public Instant getInicio(){return inicio;}
+	public void setInicio(Instant inicio){this.inicio = inicio;}
 	public Date getFim(){return fim;}
 	public void setFim(Date fim){this.fim = fim;}
 	public Atividade getAtividade(){return atividade;}
